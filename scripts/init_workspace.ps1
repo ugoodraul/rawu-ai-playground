@@ -64,7 +64,11 @@ if ($Lang -eq "zh") {
     $fEntry    = (U @(0x5165, 0x53E3)) + ".md"
     $fNote     = (U @(0x66AB, 0x5B58, 0x5C0F, 0x7D19, 0x689D, 0x7BC4, 0x672C)) + ".md"
     $fProjDoc  = (U @(0x8AAA, 0x660E)) + ".md"
-    $srcEntry  = Join-Path $tplDir ("00_rules\" + (U @(0x5165, 0x53E3)) + "_" + (U @(0x7E41, 0x4E2D)) + ".md")
+    $zhTag     = "_" + (U @(0x7E41, 0x4E2D)) + ".md"
+    $srcEntry  = Join-Path $tplDir ("00_rules\" + (U @(0x5165, 0x53E3)) + $zhTag)
+    $srcDoc    = Join-Path $tplDir ("project\" + (U @(0x8AAA, 0x660E)) + $zhTag)
+    $srcState  = Join-Path $tplDir ("project\STATE" + $zhTag)
+    $srcNote   = Join-Path $tplDir ("staging\" + (U @(0x5C0F, 0x7D19, 0x689D)) + $zhTag)
 } else {
     $dRules    = "00_rules"
     $dProjects = "projects"
@@ -81,6 +85,9 @@ if ($Lang -eq "zh") {
     $fNote     = "STAGING_NOTE.md"
     $fProjDoc  = "README.md"
     $srcEntry  = Join-Path $tplDir "00_rules\ENTRY.md"
+    $srcDoc    = Join-Path $tplDir "project\README.md"
+    $srcState  = Join-Path $tplDir "project\STATE.md"
+    $srcNote   = Join-Path $tplDir "staging\NOTE.md"
 }
 
 $folders = @(
@@ -106,9 +113,9 @@ $dstTpl     = Join-Path $dstRules $dTpl
 $dstNewProj = Join-Path $dstTpl $dNewProj
 
 Ensure-Copy $srcEntry (Join-Path $dstRules $fEntry)
-Ensure-Copy (Join-Path $tplDir "project\README.md") (Join-Path $dstNewProj $fProjDoc)
-Ensure-Copy (Join-Path $tplDir "project\STATE.md") (Join-Path $dstNewProj "STATE.md")
-Ensure-Copy (Join-Path $tplDir "staging\NOTE.md") (Join-Path $dstTpl $fNote)
+Ensure-Copy $srcDoc (Join-Path $dstNewProj $fProjDoc)
+Ensure-Copy $srcState (Join-Path $dstNewProj "STATE.md")
+Ensure-Copy $srcNote (Join-Path $dstTpl $fNote)
 
 Write-Host ""
 if ($DryRun) {

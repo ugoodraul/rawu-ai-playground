@@ -1,5 +1,6 @@
 # RaWu AI-Playground
 
+[![CI](https://github.com/ugoodraul/rawu-ai-playground/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a8825a.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-4a9e6c.svg)](#)
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-3776AB.svg)](#)

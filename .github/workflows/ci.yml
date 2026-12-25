@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax check
+        run: bash -n scripts/init_workspace.sh
+      - name: Test EN Dry-Run, Create, Idempotency & ZH Create
+        run: |
+          set -euo pipefail
+          TMP_EN="$(mktemp -d)/ws_en"
+          TMP_ZH="$(mktemp -d)/ws_zh"
+          bash scripts/init_workspace.sh --root "$TMP_EN" --lang en --dry-run
+          test ! -d "$TMP_EN"
+          bash scripts/init_workspace.sh --root "$TMP_EN" --lang en
+          test -f "$TMP_EN/00_rules/ENTRY.md"
+          test -f "$TMP_EN/00_rules/templates/new_project/STATE.md"
+          bash scripts/init_workspace.sh --root "$TMP_EN" --lang en
+          bash scripts/init_workspace.sh --root "$TMP_ZH" --lang zh
+          test -f "$TMP_ZH/00_規則/入口.md"
+          test -f "$TMP_ZH/00_規則/範本/新專案範本/說明.md"
+          test -f "$TMP_ZH/00_規則/範本/新專案範本/STATE.md"
+          test -f "$TMP_ZH/00_規則/範本/暫存小紙條範本.md"
+
+  test-powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test PowerShell EN Dry-Run, Create, Idempotency & ZH Create
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $en = Join-Path $env:RUNNER_TEMP 'ws_en'
+          $zh = Join-Path $env:RUNNER_TEMP 'ws_zh'
+          powershell -ExecutionPolicy Bypass -File scripts\init_workspace.ps1 -Root $en -Lang en -DryRun
+          if (Test-Path $en) { throw 'DryRun created directory!' }
+          powershell -ExecutionPolicy Bypass -File scripts\init_workspace.ps1 -Root $en -Lang en
+          if (-not (Test-Path (Join-Path $en '00_rules\ENTRY.md'))) { throw 'Missing EN ENTRY.md' }
+          powershell -ExecutionPolicy Bypass -File scripts\init_workspace.ps1 -Root $en -Lang en
+          powershell -ExecutionPolicy Bypass -File scripts\init_workspace.ps1 -Root $zh -Lang zh
+          if (-not (Test-Path (Join-Path $zh '00_規則\入口.md'))) { throw 'Missing ZH 入口.md' }
+          if (-not (Test-Path (Join-Path $zh '00_規則\範本\新專案範本\說明.md'))) { throw 'Missing ZH 說明.md' }

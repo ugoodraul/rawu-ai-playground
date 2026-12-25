@@ -8,3 +8,6 @@ venv/
 .env
 *.bak
 *.log
+
+# Local personal handoff file (keep private)
+STATE.md

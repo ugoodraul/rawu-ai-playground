@@ -54,11 +54,17 @@ if [[ "$LANG_MODE" == "zh" ]]; then
   D_TPL="範本"; D_NEW="新專案範本"; D_RAW="原始素材"; D_WORK="過程"; D_SCRIPTS="腳本"; D_OUT="成品"
   F_ENTRY="入口.md"; F_NOTE="暫存小紙條範本.md"; F_DOC="說明.md"
   SRC_ENTRY="${TPL_DIR}/00_rules/入口_繁中.md"
+  SRC_DOC="${TPL_DIR}/project/說明_繁中.md"
+  SRC_STATE="${TPL_DIR}/project/STATE_繁中.md"
+  SRC_NOTE="${TPL_DIR}/staging/小紙條_繁中.md"
 else
   D_RULES="00_rules"; D_PROJ="projects"; D_OSS="opensource"; D_ENV="models_env"; D_STAGE="staging"
   D_TPL="templates"; D_NEW="new_project"; D_RAW="raw_assets"; D_WORK="work"; D_SCRIPTS="scripts"; D_OUT="output"
   F_ENTRY="ENTRY.md"; F_NOTE="STAGING_NOTE.md"; F_DOC="README.md"
   SRC_ENTRY="${TPL_DIR}/00_rules/ENTRY.md"
+  SRC_DOC="${TPL_DIR}/project/README.md"
+  SRC_STATE="${TPL_DIR}/project/STATE.md"
+  SRC_NOTE="${TPL_DIR}/staging/NOTE.md"
 fi
 
 for d in \
@@ -74,9 +80,9 @@ for d in \
 done
 
 ensure_copy "${SRC_ENTRY}" "${ROOT}/${D_RULES}/${F_ENTRY}"
-ensure_copy "${TPL_DIR}/project/README.md" "${ROOT}/${D_RULES}/${D_TPL}/${D_NEW}/${F_DOC}"
-ensure_copy "${TPL_DIR}/project/STATE.md" "${ROOT}/${D_RULES}/${D_TPL}/${D_NEW}/STATE.md"
-ensure_copy "${TPL_DIR}/staging/NOTE.md" "${ROOT}/${D_RULES}/${D_TPL}/${F_NOTE}"
+ensure_copy "${SRC_DOC}" "${ROOT}/${D_RULES}/${D_TPL}/${D_NEW}/${F_DOC}"
+ensure_copy "${SRC_STATE}" "${ROOT}/${D_RULES}/${D_TPL}/${D_NEW}/STATE.md"
+ensure_copy "${SRC_NOTE}" "${ROOT}/${D_RULES}/${D_TPL}/${F_NOTE}"
 
 echo ""
 if [[ "$DRY_RUN" -eq 1 ]]; then
