@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test PowerShell EN Dry-Run, Create, Idempotency & ZH Create
-        shell: powershell
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $en = Join-Path $env:RUNNER_TEMP 'ws_en'
