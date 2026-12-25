@@ -9,7 +9,7 @@
 > A minimal, local-first folder architecture and multi-AI governance blueprint for anyone running multiple AI agents (Claude Code, Antigravity, Codex, Hermes, local LLMs) on the same machine.
 
 Part of the **RaWu Open-Source Trilogy**:
-1. **[RaWu AI-Tango-Pyramid](https://github.com/ugoodraul/rawu-py-pyramid)** — Dual-model blind verification & SHA-256 sealing for AI-generated Python scripts.
+1. **[RaWu AI-Tango-Pyramid](https://github.com/ugoodraul/rawu-ai-tango-pyramid)** — Dual-model blind verification & SHA-256 sealing for AI-generated Python scripts.
 2. **RaWu AI-Playground** *(this repo)* — Local workspace folder structure, cross-model handoff (`STATE.md`), and human-in-the-loop rule governance.
 3. **RaWu Essay2Video-NoCloud** *(upcoming)* — Local-first 9-stage automated video production pipeline.
 
